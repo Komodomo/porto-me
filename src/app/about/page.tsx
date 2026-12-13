@@ -135,25 +135,43 @@ export default function About() {
               </p>
             </div>
 
-            <div className="w-full md:w-2/3 sm:text-lg text-zinc-600 dark:text-zinc-400 space-y-4 text-justify">
+            <div className="w-full md:w-2/3 sm:text-lg text-zinc-600 dark:text-zinc-400 space-y-4 leading-relaxed">
               <p>
-                Hello! My name is <span className="font-bold text-black dark:text-white">Rafi Mahendra.</span> I&apos;m graduated from <a href="https://www.smktelkom-bjb.sch.id/web/" target="_blank" className="underline decoration-red-500 text-black dark:text-white">Telkom Banjarbaru Vocational High School</a> majoring in Software Engineering (2025).
-                Currently exploring the vast world of software development while pursuing my education.
+                Hello! I&apos;m <span className="font-bold text-black dark:text-white">Rafi Mahendra</span>, an Informatics Engineering student at{" "}
+                <a
+                  href="https://surabaya.telkomuniversity.ac.id/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 decoration-red-500 text-black dark:text-white hover:text-red-500 dark:hover:text-red-400 transition-colors"
+                >
+                  Telkom University Surabaya
+                </a>{" "}
+                '25 and part of{" "}
+                <a
+                  href="https://www.instagram.com/hmif.telkomsurabaya/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 decoration-red-500 text-black dark:text-white hover:text-red-500 dark:hover:text-red-400 transition-colors"
+                >
+                  Himpunan Mahasiswa Informatika Telkom University Surabaya
+                </a>
+                .
               </p>
               <p>
-                When I&apos;m not coding, you can find me exploring some technologies and nature.
-                Sometimes i watch movie, anime, play games until mad :-D(just kiddin) and listening music or enjoying a good cup of coffee☕. But i prefer to drink hot chocolate🍫.
+                Previously, I graduated in 2025 from{" "}
+                <a
+                  href="https://www.smktelkom-bjb.sch.id/web/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 decoration-red-500 text-black dark:text-white hover:text-red-500 dark:hover:text-red-400 transition-colors"
+                >
+                  Telkom Banjarbaru Vocational High School
+                </a>{" "}
+                majoring in Software Engineering. I enjoy building web and mobile apps while continuously exploring new tools across the full-stack ecosystem.
               </p>
-              <div>
-                <p>
-                  I&apos;m right now student of <a
-                    href="https://surabaya.telkomuniversity.ac.id/"
-                    target="_blank"
-                    className="underline decoration-red-500 text-black dark:text-white">
-                    Telkom University Surabaya
-                  </a> majoring in Informatics Engineering (2025-2028). I&apos;m also a member of <span className="underline decoration-red-500 text-black dark:text-white">Big Company</span> i hope so.
-                </p>
-              </div>
+              <p>
+                Outside of coding, I like exploring new tech and spending time in nature. I also unwind by watching movies and anime, playing games, listening to music, andddd should i say scrolling?
+              </p>
             </div>
           </section>
 

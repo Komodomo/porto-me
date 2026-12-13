@@ -73,22 +73,18 @@ export default function Home() {
             </div>
 
               <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2">
-              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" name="HTML" />
-              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" name="CSS" />
-              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" name="JavaScript" />
+              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" name="Next.js" />
+              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" name="TypeScript" />
               <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" name="Tailwind CSS" />
+              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg" name="Golang" />
               <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" name="Laravel" />
-              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" name="PHP" />
-              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" name="MySQL" />
-              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" name="React" />
-              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" name="TypeScript" />
-              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" name="NextJS" />
-              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" name="Flutter" />
-              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" name="Firebase" />
-              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" name="Python" />
-              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" name="Github" />
+              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" name="PHP" />
+              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" name="MySQL" />
+              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" name="Supabase" />
+              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg" name="Firebase" />
+              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" name="Flutter" />
+              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" name="Git" />
               <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" name="Figma" />
-              <TechCard icon="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" name="VS Code" />
             </div>
           </section>
         </main>
