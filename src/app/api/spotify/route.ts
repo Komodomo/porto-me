@@ -1,12 +1,21 @@
 import { NextResponse } from 'next/server';
 
-const CLIENT_ID = process.env.SPOTIFY_CLIENT_ID;
-const CLIENT_SECRET = process.env.SPOTIFY_CLIENT_SECRET;
-const REFRESH_TOKEN = process.env.SPOTIFY_REFRESH_TOKEN;
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  const basic = Buffer.from(`${CLIENT_ID}:${CLIENT_SECRET}`).toString('base64');
-  
+  const clientId = process.env.SPOTIFY_CLIENT_ID;
+  const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
+  const refreshToken = process.env.SPOTIFY_REFRESH_TOKEN;
+
+  if (!clientId || !clientSecret || !refreshToken) {
+    return NextResponse.json(
+      { error: 'Missing Spotify environment variables' },
+      { status: 500 }
+    );
+  }
+
+  const basic = Buffer.from(`${clientId}:${clientSecret}`).toString('base64');
+
   try {
     const response = await fetch('https://accounts.spotify.com/api/token', {
       method: 'POST',
@@ -16,14 +25,17 @@ export async function GET() {
       },
       body: new URLSearchParams({
         grant_type: 'refresh_token',
-        refresh_token: REFRESH_TOKEN!,
+        refresh_token: refreshToken,
       }),
+      cache: 'no-store',
     });
 
     const data = await response.json();
-    return NextResponse.json(data);
+    return NextResponse.json(data, {
+      headers: { 'Cache-Control': 'no-store' },
+    });
   } catch (error) {
     console.error('Error refreshing token:', error);
     return NextResponse.json({ error: 'Error refreshing token' }, { status: 500 });
   }
-} 
+}
