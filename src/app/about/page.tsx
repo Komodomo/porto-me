@@ -146,7 +146,7 @@ export default function About() {
                 >
                   Telkom University Surabaya
                 </a>{" "}
-                '25 and part of{" "}
+                &apos;25 and part of{" "}
                 <a
                   href="https://www.instagram.com/hmif.telkomsurabaya/"
                   target="_blank"
