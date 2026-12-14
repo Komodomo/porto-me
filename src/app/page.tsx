@@ -1,8 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/navbar";
 import { Container } from "@/components/container";
 import { Footer } from "@/components/footer";
 import TechCard from "@/components/tech-card";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, MapPin } from "lucide-react";
 
 export default function Home() {
   return (
@@ -13,31 +16,40 @@ export default function Home() {
           {/* Hero Section */}
           <section
             id="home"
-            className="flex flex-col-reverse md:flex-row items-center justify-between
-            py-16 px-4 sm:py-24 sm:px-8 lg:py-32 lg:px-16
-            relative bg-[linear-gradient(to_right,#80808012_2px,transparent_2px),linear-gradient(to_bottom,#80808012_2px,transparent_2px)] 
+            className="flex flex-col items-center justify-center
+            py-20 px-4 sm:py-28 sm:px-8 lg:py-36 lg:px-16
+            relative bg-[linear-gradient(to_right,#80808012_2px,transparent_2px),linear-gradient(to_bottom,#80808012_2px,transparent_2px)]
             bg-[size:42px_42px]
             [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent),linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)]
             [mask-composite:intersect]"
           >
-            <div className="flex-1 space-y-2 text-center mx-auto">
-              <h1 className="text-xl sm:text-2xl md:text-3xl font-bold opacity-80">
-                Hello there !
-              </h1>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold">
-                I&apos;m Komodomo
-              </h1>
+            <div className="max-w-2xl mx-auto text-center space-y-6">
+              <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 px-3.5 py-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 backdrop-blur-sm">
+                <MapPin className="w-3.5 h-3.5" />
+                <span>Surabaya, Indonesia</span>
+                <span className="text-zinc-300 dark:text-zinc-700">•</span>
+                <span>Informatics Engineering Student</span>
+              </div>
 
-              <p className="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400">
-                Ordinary Software Student From Surabaya, East Java, Indonesia.
-              </p>
-              <div className="text-sm sm:text-base">
-                <p className="text-zinc-600 dark:text-zinc-400">
-                  Self-diagnose as a fullstack developer. who doesn&apos;t want to be a fullstack developer?
+              <div className="space-y-3">
+                <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight">
+                  Hi, I&apos;m Rafi Mahendra
+                </h1>
+                <p className="text-base sm:text-lg md:text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl mx-auto">
+                  Also known as <span className="font-medium text-zinc-900 dark:text-zinc-100">Komodomo</span>. I&apos;m studying Informatics Engineering while building web and mobile projects across frontend and backend—mostly figuring things out by shipping and learning along the way.
                 </p>
-                <p className="text-zinc-600 dark:text-zinc-400">
-                  (he doesn&apos;t even know what he wrote)
-                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <Button asChild size="default">
+                  <Link href="#projects" className="inline-flex items-center gap-2">
+                    View Projects
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" size="default">
+                  <Link href="/about">About Me</Link>
+                </Button>
               </div>
             </div>
           </section>
