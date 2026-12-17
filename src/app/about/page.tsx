@@ -1,90 +1,70 @@
-'use client';
-import { useEffect, useState } from 'react';
 import Navbar from "@/components/navbar";
 import { Container } from "@/components/container";
 import { Footer } from "@/components/footer";
-import { SongCard } from "@/components/song-card";
-import { NowPlaying } from "@/components/now-playing";
-import { Mail, Instagram, Linkedin, Github } from 'lucide-react';
+import { Mail, Instagram, Linkedin, Github, GraduationCap, Briefcase, FileText } from 'lucide-react';
 
-// Simplified interfaces
-interface SpotifyTrack {
-  name: string;
-  artists: { name: string }[];
-  album: { images: { url: string }[] };
+const education = [
+  {
+    institution: "Telkom University Surabaya",
+    role: "Informatics Engineering",
+    period: "2025 – Present",
+    description:
+      "Pursuing an undergraduate degree in Informatics Engineering with a focus on software development.",
+  },
+  {
+    institution: "Telkom Banjarbaru Vocational High School",
+    role: "Software Engineering (RPL)",
+    period: "2022 – 2025",
+    description:
+      "Built a foundation in web development, databases, and software engineering fundamentals.",
+  },
+];
+
+interface ExperienceRole {
+  title: string;
+  period?: string;
+  description: string;
 }
 
-interface SpotifyData {
-  topTracks: SpotifyTrack[];
-  nowPlaying: SpotifyTrack | null;
+interface ExperienceItem {
+  organization: string;
+  period: string;
+  roles: ExperienceRole[];
 }
 
-// Simplified fetch function
-async function fetchSpotify(): Promise<SpotifyData | null> {
-  try {
-    const res = await fetch('/api/spotify', {
-      cache: 'no-store'
-    });
-    const data = await res.json();
-
-    if (!res.ok) {
-      console.error('Spotify API error:', data);
-      return null;
-    }
-
-    return {
-      topTracks: Array.isArray(data.topTracks) ? data.topTracks : [],
-      nowPlaying: data.nowPlaying ?? null,
-    };
-  } catch (error) {
-    console.error('Error fetching Spotify data:', error);
-    return null;
-  }
-}
+const experience: ExperienceItem[] = [
+  {
+    organization: "HMIF Telkom University Surabaya",
+    period: "2025 – Present",
+    roles: [
+      {
+        title: "Coordinator of Internal",
+        period: "2026 – Present",
+        description:
+          "Leading internal affairs and coordination within Himpunan Mahasiswa Informatika.",
+      },
+      {
+        title: "Member of Hublu",
+        period: "2025 – 2026",
+        description:
+          "Part of the External Relations (Hubungan Luar) division, supporting partnerships and external communication.",
+      },
+    ],
+  },
+  {
+    organization: "Personal & Independent Projects",
+    period: "2024 – Present",
+    roles: [
+      {
+        title: "Full-Stack & Mobile Developer",
+        description:
+          "Building web and mobile apps with Next.js, TypeScript, Golang, Laravel, and Flutter.",
+      },
+    ],
+  },
+];
 
 export default function About() {
-  const [data, setData] = useState<SpotifyData>({ topTracks: [], nowPlaying: null });
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    let isMounted = true;
-
-    async function getSpotifyData() {
-      try {
-        const result = await fetchSpotify();
-        if (!isMounted) return;
-
-        if (result) {
-          setData(prev => ({
-            topTracks: result.topTracks || prev.topTracks,
-            nowPlaying: result.nowPlaying || prev.nowPlaying
-          }));
-        }
-      } catch (error) {
-        console.error('Error updating Spotify data:', error);
-      }
-    }
-
-    // Initial load
-    async function initialLoad() {
-      setIsLoading(true);
-      await getSpotifyData();
-      if (isMounted) setIsLoading(false);
-    }
-
-    initialLoad();
-
-    // Set up polling
-    const interval = setInterval(async () => {
-      await getSpotifyData();
-    }, 30000);
-
-    return () => {
-      isMounted = false;
-      clearInterval(interval);
-    };
-  }, []);
-
   return (
     <div className="min-h-screen grid grid-rows-[auto_1fr_auto]">
       <Navbar />
@@ -172,50 +152,97 @@ export default function About() {
             </div>
           </section>
 
-          {/* Spotify Section */}
-          <section className="my-6">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2">
-              <span className="inline-block hover:underline decoration-2 cursor-pointer">
-                What I&apos;m Listening to
-              </span>
-            </h1>
+          {/* Education & Experience Section */}
+          <section className="my-6 space-y-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold">
+                  <span className="inline-block hover:underline decoration-2 cursor-pointer">
+                    Journey
+                  </span>
+                </h1>
+                <p className="text-md sm:text-lg text-zinc-600 dark:text-zinc-400">
+                  Education &amp; experience highlights
+                </p>
+              </div>
+              <a
+                href="/resume.pdf"
+                download
+                className="inline-flex items-center gap-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 rounded-lg px-3.5 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors w-fit"
+              >
+                <FileText className="w-4 h-4" />
+                View Full Resume
+              </a>
+            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* Now Playing Section */}
-              <div className="space-y-4">
-                <h2 className="text-xl font-semibold text-zinc-800 dark:text-zinc-200">
-                  Now Playing
-                </h2>
-                <NowPlaying isLoading={isLoading} nowPlaying={data.nowPlaying} />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+              {/* Education */}
+              <div className="space-y-5">
+                <div className="flex items-center gap-2 text-zinc-900 dark:text-zinc-100">
+                  <GraduationCap className="w-5 h-5 text-zinc-500" />
+                  <h2 className="text-xl font-semibold">Education</h2>
+                </div>
+                <div className="relative border-l border-zinc-200 dark:border-zinc-800 ml-2.5 pl-6 space-y-6">
+                  {education.map((item) => (
+                    <div key={item.institution} className="relative space-y-1">
+                      <span className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600 ring-4 ring-white dark:ring-zinc-950" />
+                      <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                        {item.period}
+                      </span>
+                      <h3 className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+                        {item.institution}
+                      </h3>
+                      <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                        {item.role}
+                      </p>
+                      <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed pt-1">
+                        {item.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              {/* Top Tracks Section */}
-              <div className="space-y-4">
-                <h2 className="text-xl font-semibold text-zinc-800 dark:text-zinc-200">
-                  Top Picks in past 4 weeks
-                </h2>
-                {isLoading ? (
-                  <div className="space-y-4">
-                    {['loading-1', 'loading-2', 'loading-3'].map((key) => (
-                      <div key={key} className="animate-pulse h-24 bg-gray-200 dark:bg-zinc-800 rounded-lg" />
-                    ))}
-                  </div>
-                ) : data.topTracks.length === 0 ? (
-                  <div className="h-24 p-4 flex items-center bg-zinc-100 dark:bg-zinc-800 rounded-lg text-zinc-600 dark:text-zinc-400 text-sm">
-                    No top tracks available right now
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    {data.topTracks.map((track) => (
-                      <SongCard
-                        key={track.name}
-                        title={track.name}
-                        artist={track.artists.map(artist => artist.name).join(', ')}
-                        albumArt={track.album.images[0]?.url}
-                      />
-                    ))}
-                  </div>
-                )}
+              {/* Experience & Organization */}
+              <div className="space-y-5">
+                <div className="flex items-center gap-2 text-zinc-900 dark:text-zinc-100">
+                  <Briefcase className="w-5 h-5 text-zinc-500" />
+                  <h2 className="text-xl font-semibold">Experience</h2>
+                </div>
+                <div className="relative border-l border-zinc-200 dark:border-zinc-800 ml-2.5 pl-6 space-y-6">
+                  {experience.map((item) => (
+                    <div key={item.organization} className="relative space-y-2">
+                      <span className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600 ring-4 ring-white dark:ring-zinc-950" />
+                      <div>
+                        <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                          {item.period}
+                        </span>
+                        <h3 className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+                          {item.organization}
+                        </h3>
+                      </div>
+                      <div className="space-y-3 pt-0.5">
+                        {item.roles.map((role) => (
+                          <div key={role.title} className="space-y-1">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                              <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                                {role.title}
+                              </p>
+                              {role.period && (
+                                <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                                  ({role.period})
+                                </span>
+                              )}
+                            </div>
+                            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                              {role.description}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
