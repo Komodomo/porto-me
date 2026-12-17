@@ -22,23 +22,20 @@ interface SpotifyData {
 // Simplified fetch function
 async function fetchSpotify(): Promise<SpotifyData | null> {
   try {
-    const { access_token } = await fetch('/api/spotify', {
+    const res = await fetch('/api/spotify', {
       cache: 'no-store'
-    }).then(res => res.json());
+    });
+    const data = await res.json();
 
-    if (!access_token) throw new Error('No access token received');
+    if (!res.ok) {
+      console.error('Spotify API error:', data);
+      return null;
+    }
 
-    const headers = { Authorization: `Bearer ${access_token}` };
-
-    const [nowPlayingRes, tracksRes] = await Promise.all([
-      fetch('https://api.spotify.com/v1/me/player/currently-playing', { headers }),
-      fetch('https://api.spotify.com/v1/me/top/tracks?limit=5&time_range=short_term', { headers })
-    ]);
-
-    const nowPlaying = nowPlayingRes.status === 200 ? (await nowPlayingRes.json()).item : null;
-    const { items: topTracks } = await tracksRes.json();
-
-    return { topTracks, nowPlaying };
+    return {
+      topTracks: Array.isArray(data.topTracks) ? data.topTracks : [],
+      nowPlaying: data.nowPlaying ?? null,
+    };
   } catch (error) {
     console.error('Error fetching Spotify data:', error);
     return null;
@@ -202,6 +199,10 @@ export default function About() {
                     {['loading-1', 'loading-2', 'loading-3'].map((key) => (
                       <div key={key} className="animate-pulse h-24 bg-gray-200 dark:bg-zinc-800 rounded-lg" />
                     ))}
+                  </div>
+                ) : data.topTracks.length === 0 ? (
+                  <div className="h-24 p-4 flex items-center bg-zinc-100 dark:bg-zinc-800 rounded-lg text-zinc-600 dark:text-zinc-400 text-sm">
+                    No top tracks available right now
                   </div>
                 ) : (
                   <div className="space-y-4">
