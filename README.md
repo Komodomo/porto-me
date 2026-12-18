@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# porto-me
+
+Personal portfolio website of **Rafi Mahendra (Komodomo)** — Informatics Engineering student at Telkom University Surabaya.
+
+Live site: [rafimh-porto.vercel.app](https://rafimh-porto.vercel.app)
+
+![Portfolio Preview](./public/images/projects/porto-me.png)
+
+## Features
+
+- **Home (`/`)** — Hero introduction, Featured Projects (with completion status, tech stack tags, and repository/demo links), and Tools & Technologies.
+- **Gallery (`/gallery`)** — Certificates with category filters (*All / Achievements / Training*), Memories, and full-size image lightbox previews.
+- **About (`/about`)** — Personal background, Education & Experience timeline, resume download, and social links.
+- **Dark / Light Mode** — System-aware theme switching powered by `next-themes`.
+- **Responsive Design** — Clean monochrome UI built with Tailwind CSS and shadcn/ui.
+
+## Tech Stack
+
+- **Framework:** [Next.js 15](https://nextjs.org) (App Router) & [React 19](https://react.dev)
+- **Language:** [TypeScript](https://www.typescriptlang.org)
+- **Styling & UI:** [Tailwind CSS](https://tailwindcss.com), [shadcn/ui](https://ui.shadcn.com) (Radix UI), [Lucide Icons](https://lucide.dev), [Heroicons](https://heroicons.com)
+- **Deployment:** [Vercel](https://vercel.com)
+
+## Project Structure
+
+```text
+├── public/
+│   ├── fonts/            # Local Golos Text fonts
+│   └── images/           # Profile banners, certificates, and memories
+└── src/
+    ├── app/
+    │   ├── page.tsx      # Home (Hero, Projects, Tech Stack)
+    │   ├── gallery/      # Certificates & Memories
+    │   ├── about/        # Bio, Education & Experience, Contact
+    │   └── layout.tsx    # Root layout, ThemeProvider, WIP disclaimer
+    ├── components/       # Navbar, Footer, TechCard, WipDisclaimer, shadcn/ui
+    └── lib/              # Utility helpers
+```
 
 ## Getting Started
 
-First, run the development server:
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Komodomo/porto-me.git
+cd porto-me
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open [http://localhost:3001](http://localhost:3001) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — Start development server on port `3001`
+- `npm run build` — Create production build
+- `npm run start` — Start production server
+- `npm run lint` — Run ESLint checks
 
-## Learn More
+## Author
 
-To learn more about Next.js, take a look at the following resources:
+**Rafi Mahendra**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- GitHub: [@Komodomo](https://github.com/Komodomo)
+- LinkedIn: [rafimahendrakomo](https://www.linkedin.com/in/rafimahendrakomo/)
+- Instagram: [@ramhendra_](https://www.instagram.com/ramhendra_)
